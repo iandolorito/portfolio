@@ -140,7 +140,9 @@
     const filters = [...document.querySelectorAll('[data-filter]')];
     const projects = [...document.querySelectorAll('.project[data-category]')];
     const workCount = document.getElementById('workCount');
-    filters.forEach((filter) => filter.addEventListener('click', () => {
+    const allCount = document.querySelector('[data-filter="all"] span');
+    if (allCount) allCount.textContent = String(projects.length).padStart(2, '0');
+    function filterProjects(filter) {
         const category = filter.dataset.filter;
         let visibleCount = 0;
         projects.forEach((project) => {
@@ -153,7 +155,10 @@
             button.classList.toggle('is-active', button === filter);
         });
         if (workCount) workCount.textContent = `${visibleCount} project${visibleCount === 1 ? '' : 's'}`;
-    }));
+    }
+    filters.forEach((filter) => filter.addEventListener('click', () => filterProjects(filter)));
+    const initialFilter = filters.find((filter) => filter.getAttribute('aria-pressed') === 'true');
+    if (initialFilter) filterProjects(initialFilter);
     document.querySelectorAll('a[href="#batang-handa"]').forEach((link) => {
         link.addEventListener('click', () => {
             if (document.getElementById('batang-handa')?.hidden) {
@@ -246,39 +251,40 @@
 
     const projectInfo = {
         batang: {
-            eyebrow: 'Mobile capstone / Live website',
-            title: 'Batang Handa',
-            description: 'A mobile capstone built with Flutter, using Supabase for the backend and SQLite for its local database. Batang Handa focuses on disaster preparedness, resilience, and climate awareness for children in Ligao City.',
-            website: 'https://batanghanda.online/',
+            eyebrow: 'Android / Team capstone',
+            description: 'A free Android app for children in Ligao City. Families and teachers can use the lessons together at home or in the classroom.',
+            website: inlinePreview?.src,
             details: [
-                ['Who it is for', 'Children in Ligao City'],
-                ['Built with', 'Flutter'],
-                ['Backend', 'Supabase'],
-                ['Local database', 'SQLite'],
-                ['What it explores', 'Disaster preparedness, resilience, and climate change awareness'],
-                ['Project website', 'The Batang Handa website is online at batanghanda.online.'],
-                ['Live preview', 'Explore the actual Batang Handa website in the panel beside this project. Choose Expand preview or Open website for a larger view.']
+                ['Five lessons', 'Children explore natural hazards, safety steps before and after a disaster, climate change, emergency kits, and basic first aid.'],
+                ['Development', 'I worked with two teammates on the Flutter app. We used Supabase for backend services and SQLite for local storage.'],
+                ['Availability', 'The project website offers the Android download, installation instructions, and a feedback form.']
+            ]
+        },
+        feedback: {
+            eyebrow: 'Web / Backend development',
+            description: 'The Batang Handa website lets visitors rate the Android app and share a comment or suggestion without creating an account.',
+            details: [
+                ['API', 'I built a Node.js endpoint on Vercel to validate ratings from one to five stars and return reviews in batches of up to six.'],
+                ['Review summary', 'PostgreSQL calculates the average rating and counts how many reviewers chose each star level.'],
+                ['Testing', 'I wrote 10 automated JavaScript tests for the feedback form, including checks for duplicate submissions and lost connections.']
+            ]
+        },
+        attendance: {
+            eyebrow: 'Web / School administration',
+            description: 'A PHP and Laravel application that records attendance when students tap their RFID cards.',
+            details: [
+                ['Check-in', 'The app matches each scan to a student record, saves the arrival time, and marks arrivals after 7:30 a.m. as late.'],
+                ['Record checks', 'Unregistered cards and repeat scans on the same day do not create new attendance records.'],
+                ['Reports', 'Staff can search by name or student ID and filter attendance summaries by date range, grade, section, and academic track.']
             ]
         },
         portfolio: {
             eyebrow: 'Web / Personal project',
-            title: 'A corner of the internet',
-            description: 'The website you are exploring: a place for my work, development interests, and the technologies I am learning. Built with HTML, CSS, and JavaScript, with responsive layouts for smaller screens.',
+            description: 'I designed and built this responsive portfolio with HTML, CSS, and JavaScript and published it on GitHub Pages.',
             details: [
-                ['Built with', 'HTML, CSS, and JavaScript'],
-                ['What to explore', 'Project filters, project details, color themes, and GitHub activity'],
-                ['Hosting', 'A static website compatible with GitHub Pages']
-            ],
-            repository: 'https://github.com/iandolorito/Portfolio'
-        },
-        practice: {
-            eyebrow: 'Web / Ongoing practice',
-            title: 'The learning lab',
-            description: 'Practice projects using PHP, Laravel, React, and database-driven interfaces. This is where I build my understanding of frontend interfaces, backend systems, and practical web workflows.',
-            details: [
-                ['Technologies', 'PHP, Laravel, React, and databases'],
-                ['Focus', 'Connecting interfaces with backend systems'],
-                ['Current stage', 'Ongoing development practice']
+                ['Navigation', 'Project filters and detail views let visitors explore the work without leaving the page.'],
+                ['Preferences', 'The site remembers your color theme and respects your device’s reduced motion setting.'],
+                ['GitHub activity', 'The calendar loads as you scroll near it. Use the arrow keys to move by day or week, or retry a failed request without reloading the page.']
             ]
         }
     };
@@ -343,7 +349,9 @@
             clearLivePreview();
             dialogTrigger = trigger;
             restoreDialogFocus = true;
-            const fields = { dialogEyebrow: info.eyebrow, dialogTitle: info.title, dialogDescription: info.description };
+            const card = trigger.closest('.project');
+            const repository = card.querySelector('.project-source')?.href;
+            const fields = { dialogEyebrow: info.eyebrow, dialogTitle: card.querySelector('h3').textContent, dialogDescription: info.description };
             Object.entries(fields).forEach(([id, text]) => {
                 const field = document.getElementById(id);
                 if (field) field.textContent = text;
@@ -362,7 +370,7 @@
                     row.append(term, description);
                     details.append(row);
                 });
-                if (info.repository) {
+                if (repository) {
                     const row = document.createElement('div');
                     row.className = 'dialog-detail';
                     const term = document.createElement('h3');
@@ -370,7 +378,7 @@
                     term.textContent = 'Source';
                     link.className = 'text-link';
                     link.textContent = 'View source on GitHub';
-                    link.href = info.repository;
+                    link.href = repository;
                     link.target = '_blank';
                     link.rel = 'noopener noreferrer';
                     row.append(term, link);

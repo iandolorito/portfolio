@@ -537,6 +537,17 @@ h1 em::after {
     flex-wrap:wrap
 }
 
+.resume-download {
+    border-color:var(--line);
+    background:var(--paper)
+}
+
+.resume-download:hover {
+    color:var(--accent);
+    border-color:currentColor;
+    transform:translateY(-2px)
+}
+
 .hero-note {
     display:flex;
     align-items:flex-start;
@@ -779,7 +790,7 @@ h1 em::after {
 
 .projects-grid {
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-columns:repeat(3,minmax(0,1fr));
     gap:28px
 }
 
@@ -857,8 +868,15 @@ h1 em::after {
 
 .project h3 {
     margin-bottom:12px;
+    text-wrap:balance;
     font:var(--weight-control) var(--type-card)/var(--leading-control) var(--body);
     letter-spacing:var(--tracking-heading);
+}
+
+@media(min-width:1061px) {
+    .project:not(.project-featured) h3 {
+        min-height:2lh
+    }
 }
 
 .project-content>p {
@@ -892,19 +910,30 @@ h1 em::after {
 }
 
 .project-link {
-    background:transparent;
-    display:flex;
+    display:inline-flex;
     align-items:center;
+    gap:8px;
+    background:transparent;
+    padding:0;
+    color:var(--accent)
+}
+
+.project-link,.project-source {
+    min-height:44px
+}
+
+.project-source {
+    gap:6px
+}
+
+.project:not(.project-featured) .project-actions {
+    padding-top:12px;
     justify-content:space-between;
-    gap:16px;
-    width:100%;
-    text-align:left;
-    border-top:1px solid var(--line);
-    padding:18px 0 0;
-    margin-top:auto;
-    min-height:42px;
-    font:var(--weight-control) var(--type-control)/var(--leading-control) var(--body);
-    letter-spacing:normal;
+    gap:4px 12px
+}
+
+.project:not(.project-featured) .project-content>p {
+    flex:1
 }
 
 .project-link .icon {
@@ -913,11 +942,11 @@ h1 em::after {
 }
 
 .project-link:hover {
-    color:var(--highlight)
+    color:var(--accent-hover)
 }
 
 .project-link:hover .icon {
-    transform:translate(2px,-2px)
+    transform:translateX(3px)
 }
 
 .section-footnote {
@@ -1070,7 +1099,7 @@ h1 em::after {
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:34px 45px 40px
+    padding-inline:28px
 }
 
 .mini-browser {
@@ -1099,6 +1128,8 @@ h1 em::after {
 }
 
 .mini-browser-body {
+    container-type:inline-size;
+    line-height:1.2;
     display:flex;
     gap:12px;
     align-items:center;
@@ -1113,7 +1144,7 @@ h1 em::after {
 
 .mini-browser-body p {
     font-family:var(--display);
-    font-size:25px;
+    font-size:clamp(15px,8cqi,25px);
     line-height:1.1;
     letter-spacing:-.7px;
     margin:7px 0 14px
@@ -1133,7 +1164,7 @@ h1 em::after {
 }
 
 .mini-portrait {
-    width:68px;
+    width:min(25%,68px);
     height:87px;
     background:var(--tint-blue);
     flex-shrink:0;
@@ -1146,21 +1177,77 @@ h1 em::after {
     box-shadow:3px 3px var(--shadow)
 }
 
-.art-corner-label {
-    position:absolute;
-    bottom:12px;
-    right:16px;
-    font-size:7px;
-    letter-spacing:1.1px;
-    color:var(--muted)
+/* RFID check-in illustration */
+.attendance-art {
+    display:grid;
+    place-items:center;
+    background:radial-gradient(var(--heat-2) 1px,transparent 1px) center/16px 16px var(--tint-blue)
 }
 
-.practice-art {
+.student-pass {
+    width:min(68%,232px);
+    position:relative;
+    transform:rotate(-6deg);
+    background:var(--paper);
+    box-shadow:6px 6px var(--shadow);
+    border-radius:8px
+}
+
+.pass-header,.pass-check,.pass-body {
+    display:flex;
+    align-items:center
+}
+
+.pass-header {
+    background:var(--accent);
+    color:var(--on-accent);
+    justify-content:space-between;
+    font:500 17px/1.4 var(--display);
+    border-radius:8px 8px 0 0;
+    padding:7px 16px
+}
+
+.pass-body {
+    padding:17px 18px 26px;
+    gap:14px
+}
+
+.pass-body .icon {
+    width:48px;
+    height:58px;
+    fill:var(--accent);
+    stroke:none;
+    background:var(--soft)
+}
+
+.pass-lines {
+    flex:1;
+    height:28px;
+    border-block:4px solid var(--line);
+    background:linear-gradient(var(--line),var(--line)) left center/78% 4px no-repeat
+}
+
+.pass-check {
+    position:absolute;
+    right:-18px;
+    bottom:-9px;
+    gap:5px;
+    transform:rotate(8deg);
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    font:500 15px/1.5 var(--display);
+    background:var(--paper);
+    color:var(--code-string);
+    box-shadow:3px 3px var(--shadow)
+}
+
+.feedback-art {
     background:var(--tint-slate);
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:28px 45px
+    padding-inline:28px
 }
 
 .code-window {
@@ -2628,10 +2715,6 @@ h1 em::after {
         width:25px
     }
 
-    .portfolio-art,.practice-art {
-        padding-inline:28px
-    }
-
 }
 
 @media(max-width:800px) {
@@ -2686,10 +2769,6 @@ h1 em::after {
     .hero-actions .button {
         min-height:46px;
         padding-inline:18px;
-    }
-
-    .hero-actions .text-link {
-        gap:10px;
     }
 
     .hero-note {
@@ -2820,17 +2899,9 @@ h1 em::after {
         top:150px
     }
 
-    .project-art {
-        height:205px
-    }
-
     .mini-browser-body {
         padding:22px 14px;
         gap:7px
-    }
-
-    .mini-browser-body p {
-        font-size:20px
     }
 
     .mini-portrait {
@@ -3066,10 +3137,6 @@ h1 em::after {
         gap:14px;
     }
 
-    .hero-actions .text-link {
-        gap:6px;
-    }
-
     .hero-note {
         margin-top:25px;
     }
@@ -3273,7 +3340,7 @@ h1 em::after {
         bottom:15px
     }
 
-    .portfolio-art,.practice-art {
+    .portfolio-art,.feedback-art {
         padding-inline:38px
     }
 
@@ -3282,17 +3349,13 @@ h1 em::after {
         gap:10px
     }
 
-    .mini-browser-body p {
-        font-size:25px
-    }
-
     .mini-eyebrow {
         font-size:4px;
         letter-spacing:.5px
     }
 
     .mini-portrait {
-        width:63px;
+        width:min(25%,63px);
         height:83px;
         font-size:35px
     }
@@ -3525,7 +3588,7 @@ h1 em::after {
         flex-wrap:wrap;
     }
 
-    .portfolio-art,.practice-art {
+    .portfolio-art,.feedback-art {
         padding-inline:25px
     }
 
@@ -3968,6 +4031,18 @@ h1 em::after {
     }
 }
 
+@media(min-width:741px) and (max-width:1060px) {
+    .project:not(.project-featured) {
+        grid-column:1/-1;
+        display:grid;
+        grid-template-columns:minmax(0,2fr) minmax(0,3fr)
+    }
+
+    .project:not(.project-featured) .project-art {
+        height:auto
+    }
+}
+
 @media(max-width:740px) {
     .projects-grid {
         grid-template-columns:1fr
@@ -3983,10 +4058,6 @@ h1 em::after {
 
     .hero-actions .button {
         width:100%;
-    }
-
-    .hero-actions .text-link {
-        min-height:44px;
     }
 
     .hero-footer {
