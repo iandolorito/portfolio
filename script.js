@@ -256,6 +256,7 @@
             website: inlinePreview?.src,
             details: [
                 ['My role', 'Served as the main developer of the Flutter app for our three-person capstone team, connecting it to Supabase for backend services and SQLite for local storage on Android devices.'],
+                ['Outcome', 'Completed and officially handed over to our client, the Ligao City CDRRMO (City Disaster Risk Reduction and Management Office).'],
                 ['Five lessons', 'Children explore natural hazards, safety steps before and after a disaster, climate change, emergency kits, and basic first aid.'],
                 ['Feedback API & testing', 'Built a companion Node.js and PostgreSQL API for ratings and reviews, backed by 10 automated JavaScript tests covering double-submission prevention and draft preservation after network failures.'],
                 ['Availability', 'The project website offers the Android download, installation instructions, and a feedback form.']
