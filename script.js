@@ -6,7 +6,6 @@
     root.classList.add('js');
     const themeToggle = document.getElementById('themeToggle');
 
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
     const themeMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const themeColor = document.querySelector('meta[name="theme-color"]');
     let themeTimer;
@@ -21,11 +20,11 @@
     }
     let savedTheme = readSavedTheme();
     function preferredTheme() {
-        return savedTheme || (systemTheme.matches ? 'dark' : 'light');
+        return savedTheme || 'dark';
     }
     function renderTheme(theme) {
         root.dataset.theme = theme;
-        if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+        if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--background').trim();
         if (themeToggle) {
             themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
             const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;
@@ -71,7 +70,7 @@
             // Establish the starting colors before changing them in older browsers.
             void root.offsetWidth;
             renderTheme(theme);
-            themeTimer = window.setTimeout(() => root.classList.remove('theme-changing'), 850);
+            themeTimer = window.setTimeout(() => root.classList.remove('theme-changing'), 300);
         }
     }
     applyTheme(preferredTheme());
@@ -79,9 +78,6 @@
         savedTheme = (savedTheme || root.dataset.theme) === 'dark' ? 'light' : 'dark';
         applyTheme(savedTheme, true);
         try { localStorage.setItem('ian-portfolio-theme', savedTheme); } catch (_) { /* Keep the session preference. */ }
-    });
-    systemTheme.addEventListener('change', () => {
-        if (!savedTheme) applyTheme(preferredTheme(), true);
     });
     window.addEventListener('storage', (event) => {
         if (event.key !== 'ian-portfolio-theme' && event.key !== null) return;
@@ -119,21 +115,21 @@
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') setMenu(false, true);
     });
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 620) setMenu(false);
+    window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
+    document.querySelector('.site-header')?.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
     });
     if (mainNav && 'IntersectionObserver' in window) {
         const navLinks = [...mainNav.querySelectorAll('a[href^="#"]')];
         const sections = [...document.querySelectorAll('main > section[id]')];
-        const navigationObserver = new IntersectionObserver((entries) => {
-            const visible = entries.filter((entry) => entry.isIntersecting);
-            if (!visible.length) return;
-            const active = visible.sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top)[0].target.id;
+        const navigationObserver = new IntersectionObserver(() => {
+            const marker = window.innerHeight * 0.3;
+            const active = sections.filter((section) => section.getBoundingClientRect().top <= marker).pop();
             navLinks.forEach((link) => {
-                if (link.getAttribute('href') === `#${active}`) link.setAttribute('aria-current', 'location');
+                if (link.hash === '#' + active?.id) link.setAttribute('aria-current', 'location');
                 else link.removeAttribute('aria-current');
             });
-        }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
+        }, { rootMargin: '-30% 0px -69% 0px' });
         sections.forEach((section) => navigationObserver.observe(section));
     }
 
@@ -260,6 +256,22 @@
                 ['Availability', 'The project website offers the Android download, installation instructions, and a feedback form.']
             ]
         },
+        budget: {
+            eyebrow: 'Full-stack web app / Club finances',
+            description: 'The Bicol College Shooting Club treasurer can record collections and expenses, see how much money remains, and manage club activities and officers in one place.',
+            details: [
+                ['Receipts and reports', 'The treasurer can upload receipts and generate liquidation reports as PDF files or editable Word documents.']
+            ],
+            stack: [
+                ['Frontend', 'React.js, Vite, JavaScript, CSS, Lucide React'],
+                ['Backend', 'Node.js, Express.js'],
+                ['Database', 'MySQL / MariaDB (XAMPP)'],
+                ['Authentication', 'JWT, bcrypt.js'],
+                ['File management', 'Multer, Sharp'],
+                ['Report generation', 'PDFMake, DOCX'],
+                ['API', 'RESTful API']
+            ]
+        },
         attendance: {
             eyebrow: 'Web / School administration',
             description: 'A PHP and Laravel application that records attendance when students tap their RFID cards.',
@@ -361,6 +373,23 @@
                     row.append(term, description);
                     details.append(row);
                 });
+                if (info.stack) {
+                    const section = document.createElement('div');
+                    section.className = 'dialog-detail';
+                    const heading = document.createElement('h3');
+                    heading.textContent = 'Tech stack';
+                    const stack = document.createElement('dl');
+                    stack.className = 'project-stack';
+                    info.stack.forEach(([category, technologies]) => {
+                        const term = document.createElement('dt');
+                        const value = document.createElement('dd');
+                        term.textContent = category;
+                        value.textContent = technologies;
+                        stack.append(term, value);
+                    });
+                    section.append(heading, stack);
+                    details.append(section);
+                }
                 if (repository) {
                     const row = document.createElement('div');
                     row.className = 'dialog-detail';
@@ -647,77 +676,16 @@
             githubObserver.observe(section);
         } else loadGithub();
     }
-    // Replay scroll reveals after content leaves the viewport, with room to avoid edge jitter.
-    const scrollMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if ('IntersectionObserver' in window) {
-        const revealSelector = [
-            '.section-heading', '.toolkit-intro', '.skill-group', '.about-copy',
-            '.journey-heading', '.journey-item', '.journey-note',
-            '.education-current', '.education-history > li', '.education-awards-heading',
-            '.certificate-card', '.project', '.github-panel', '.contact-copy', '.contact-form',
-            '.footer-profile', '.footer-column', '.footer-bottom'
-        ].join(',');
-        const revealTargets = [...document.querySelectorAll(revealSelector)]
-            .filter((element) => !element.parentElement?.closest(revealSelector));
-        const pendingReveals = new Set();
-        let revealObserver;
-        let resetObserver;
-        function prepareReveal(element) {
-            if (element.contains(document.activeElement)) return;
-            element.classList.remove('is-revealing');
-            element.classList.add('is-pending');
-            pendingReveals.add(element);
-        }
-        function revealElement(element, animate = true) {
-            if (!pendingReveals.delete(element)) return;
-            element.classList.remove('is-pending');
-            if (animate && !scrollMotionPreference.matches && !element.contains(document.activeElement)) {
-                element.classList.add('is-revealing');
+    // Only animate on entry. Content stays visible if observers or motion are disabled.
+    if ('IntersectionObserver' in window && !themeMotion.matches) {
+        const reveal = new IntersectionObserver((entries, observer) => {
+            for (const { target, isIntersecting } of entries) {
+                if (!isIntersecting) continue;
+                observer.unobserve(target);
+                target.classList.add('reveal');
             }
-        }
-        function configureScrollMotion() {
-            revealObserver?.disconnect();
-            resetObserver?.disconnect();
-            pendingReveals.clear();
-            revealTargets.forEach((element) => element.classList.remove('is-pending', 'is-revealing'));
-            if (scrollMotionPreference.matches) return;
-            revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) revealElement(entry.target);
-                });
-            }, { rootMargin: '-24px 0px -24px 0px', threshold: 0.06 });
-            resetObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting && entry.boundingClientRect.height > 0) prepareReveal(entry.target);
-                });
-            }, { rootMargin: '96px 0px 96px 0px', threshold: 0 });
-            revealTargets.forEach((element) => {
-                const bounds = element.getBoundingClientRect();
-                const siblings = [...element.parentElement.children].filter((sibling) => sibling.matches(revealSelector));
-                const index = Math.max(0, siblings.indexOf(element));
-                const card = element.matches('.project, .certificate-card, .skill-group, .footer-column');
-                const timeline = element.matches('.journey-item, .education-history > li');
-                const cardOffset = element.matches('.skill-group') ? 8 : 12;
-                element.style.setProperty('--reveal-delay', `${Math.min(index, 2) * 65}ms`);
-                element.style.setProperty('--reveal-x', card ? `${index % 2 ? cardOffset : -cardOffset}px` : timeline ? '-12px' : '0px');
-                element.style.setProperty('--reveal-y', card || timeline ? '12px' : '24px');
-                element.classList.add('scroll-reveal');
-                // Leave the initial viewport visible, including content reached by an anchor.
-                if (bounds.top >= window.innerHeight || bounds.bottom <= 0) prepareReveal(element);
-                revealObserver.observe(element);
-                resetObserver.observe(element);
-            });
-        }
-        configureScrollMotion();
-        document.addEventListener('focusin', (event) => {
-            const target = event.target.closest?.('.scroll-reveal');
-            if (!target) return;
-            revealElement(target, false);
-            target.classList.remove('is-revealing');
         });
-        document.addEventListener('animationend', (event) => {
-            if (event.animationName === 'scroll-reveal-in') event.target.classList.remove('is-revealing');
-        });
-        scrollMotionPreference.addEventListener('change', configureScrollMotion);
+        document.querySelectorAll('.section-heading, .project, .toolkit-intro, .about-copy, .education-layout, .certificate-card, .github-panel, .contact-layout')
+            .forEach((element) => reveal.observe(element));
     }
 })();
