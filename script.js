@@ -2,6 +2,9 @@
     'use strict';
 
     const EMAIL = 'iandolorito16@gmail.com';
+    // Optional: paste a Formspree (https://formspree.io/f/...) or Web3Forms endpoint to send form messages in-page.
+    // When left empty, the contact form falls back to opening a pre-filled mailto: draft.
+    const FORM_ENDPOINT = '';
     const root = document.documentElement;
     root.classList.add('js');
     const themeToggle = document.getElementById('themeToggle');
@@ -167,6 +170,7 @@
     const previewCanvas = document.querySelector('.inline-preview-canvas');
     const inlinePreview = previewCanvas?.querySelector('.inline-preview-frame');
     if (previewCanvas && inlinePreview) {
+        inlinePreview.addEventListener('load', () => previewCanvas.classList.add('is-loaded'));
         const desktopWidth = Number(inlinePreview.getAttribute('width')) || 1440;
         let lastPreviewWidth = 0;
         let lastPreviewHeight = 0;
@@ -196,23 +200,23 @@
 
     // The toolkit stays readable without JavaScript; buttons add a closer look.
     const toolDescriptions = {
-        HTML: 'HTML gives a web page its structure, from headings and links to forms and images.',
-        CSS: 'CSS controls the layout, colors, typography, and spacing of a page. It also helps interfaces adapt to different screen sizes.',
-        JavaScript: 'JavaScript adds behavior to a website, such as filtering projects, opening menus, and responding to a form.',
-        React: 'React helps organize an interface into reusable components and update what people see as data changes.',
-        PHP: 'PHP runs on the server to handle application logic, process requests, and connect a website with its data.',
-        Laravel: 'Laravel is a PHP framework that organizes common backend tasks, including routes, validation, and database access.',
-        'Node.js': 'Node.js runs JavaScript outside the browser, including the code behind web servers and backend applications.',
-        Supabase: 'Supabase provides a PostgreSQL database and backend services that help connect an application with its data.',
-        MySQL: 'MySQL stores structured information in related tables and uses SQL to find and update that data.',
-        PostgreSQL: 'PostgreSQL is a relational database for storing, querying, and keeping application data consistent.',
-        Flutter: 'Flutter is a toolkit for building interfaces for mobile and other platforms from a shared Dart codebase.',
-        'React Native': 'React Native uses React to build mobile interfaces with native platform components.',
-        Python: 'Python is a general-purpose programming language used for scripts, automation, and working through programming fundamentals.',
-        Postman: 'Postman helps explore and test APIs by sending requests and inspecting the responses.',
-        Figma: 'Figma helps plan interface layouts, build reusable design components, and create interactive prototypes.',
-        'Adobe Photoshop': 'Adobe Photoshop is used for image editing, compositing, and preparing visual assets for a design.',
-        Canva: 'Canva helps create visual content such as presentations, social graphics, and other design materials.'
+        HTML: 'Structured semantic, accessible interfaces for this portfolio and Laravel Blade views, including landmarks, forms, and native dialogs.',
+        CSS: 'Designed responsive layouts, dark and light theme tokens, and custom UI illustrations without external CSS frameworks.',
+        JavaScript: 'Built interactive project filtering, a keyboard-navigable GitHub calendar, and 10 automated tests for the Batang Handa Feedback API.',
+        React: 'Built the Club Budget Tracking System frontend with reusable components, Vite, and Lucide React icons.',
+        PHP: 'Powered server-side request handling and attendance validation logic for the RFID Attendance Tracker.',
+        Laravel: 'Structured routes, RFID scan matching, duplicate-entry checks, and filterable attendance reports in the RFID Attendance Tracker.',
+        'Node.js': 'Built the Express.js backend for the Club Budget Tracking System and the ratings and reviews API for Batang Handa.',
+        Supabase: 'Connected the Batang Handa Flutter app to managed backend services and cloud data storage.',
+        MySQL: 'Stored collections, expenses, officers, and receipt records for the Club Budget Tracking System.',
+        PostgreSQL: 'Stored Batang Handa app ratings and reviews and calculated average scores and per-star review counts.',
+        Flutter: 'Main developer of the Batang Handa Android app, building five interactive disaster-preparedness lessons with local SQLite storage.',
+        'React Native': 'Exploring cross-platform mobile development using React component patterns and native UI primitives.',
+        Python: 'Used for scripting, automation exercises, and strengthening core programming fundamentals.',
+        Postman: 'Tested REST endpoints, JWT authentication flows, and error handling for Node.js and Laravel APIs.',
+        Figma: 'Planned page layouts, visual hierarchy, and interface prototypes before moving into code.',
+        'Adobe Photoshop': 'Edited portraits, prepared project visuals, and refined raster assets for web and mobile interfaces.',
+        Canva: 'Created presentation decks, documentation visuals, and supporting graphics for academic and project showcases.'
     };
     document.querySelectorAll('.skill-group').forEach((group, index) => {
         const tags = group.querySelector('.skill-tags');
@@ -251,8 +255,9 @@
             description: 'A free Android app for children in Ligao City. Families and teachers can use the lessons together at home or in the classroom.',
             website: inlinePreview?.src,
             details: [
+                ['My role', 'Served as the main developer of the Flutter app for our three-person capstone team, connecting it to Supabase for backend services and SQLite for local storage on Android devices.'],
                 ['Five lessons', 'Children explore natural hazards, safety steps before and after a disaster, climate change, emergency kits, and basic first aid.'],
-                ['Development', 'I worked with two teammates on the Flutter app. We used Supabase for backend services and SQLite for local storage.'],
+                ['Feedback API & testing', 'Built a companion Node.js and PostgreSQL API for ratings and reviews, backed by 10 automated JavaScript tests covering double-submission prevention and draft preservation after network failures.'],
                 ['Availability', 'The project website offers the Android download, installation instructions, and a feedback form.']
             ]
         },
@@ -260,7 +265,8 @@
             eyebrow: 'Full-stack web app / Club finances',
             description: 'The Bicol College Shooting Club treasurer can record collections and expenses, see how much money remains, and manage club activities and officers in one place.',
             details: [
-                ['Receipts and reports', 'The treasurer can upload receipts and generate liquidation reports as PDF files or editable Word documents.']
+                ['My role', 'Designed and built the full-stack web application end-to-end, from the React interface and JWT authentication to the Express API and MySQL database schema.'],
+                ['Receipts and reports', 'The treasurer can upload receipts (processed with Multer and Sharp) and generate liquidation reports as PDF files or editable Word documents.']
             ],
             stack: [
                 ['Frontend', 'React.js, Vite, JavaScript, CSS, Lucide React'],
@@ -276,8 +282,8 @@
             eyebrow: 'Web / School administration',
             description: 'A PHP and Laravel application that records attendance when students tap their RFID cards.',
             details: [
-                ['Check-in', 'The app matches each scan to a student record, saves the arrival time, and marks arrivals after 7:30 a.m. as late.'],
-                ['Record checks', 'Unregistered cards and repeat scans on the same day do not create new attendance records.'],
+                ['Check-in', 'Matches each RFID scan to a student record, saves the arrival time, and automatically flags arrivals after 7:30 a.m. as late.'],
+                ['Record checks', 'Rejects unregistered cards and blocks repeat scans on the same day so attendance logs stay accurate.'],
                 ['Reports', 'Staff can search by name or student ID and filter attendance summaries by date range, grade, section, and academic track.']
             ]
         },
@@ -292,11 +298,16 @@
         }
     };
     const dialog = document.getElementById('projectDialog');
+    const dialogContact = document.getElementById('dialogContact');
     let dialogTrigger;
     let restoreDialogFocus = true;
+    let modalPreviewObserver = null;
     function clearLivePreview() {
+        modalPreviewObserver?.disconnect();
+        modalPreviewObserver = null;
         dialog?.querySelector('.live-preview')?.remove();
-        dialog?.classList.remove('has-live-preview');
+        dialog?.classList.remove('has-live-preview', 'is-certificate-dialog');
+        if (dialogContact) dialogContact.hidden = false;
     }
     function addLivePreview(website, details) {
         const preview = document.createElement('div');
@@ -307,9 +318,32 @@
         options.className = 'preview-viewport-options';
         options.setAttribute('role', 'group');
         options.setAttribute('aria-label', 'Preview width');
+        const stage = document.createElement('div');
+        stage.className = 'preview-stage';
+        stage.dataset.size = 'desktop';
         const viewport = document.createElement('div');
         viewport.className = 'preview-viewport';
         viewport.dataset.size = 'desktop';
+        const frame = document.createElement('iframe');
+        frame.className = 'live-preview-frame';
+        frame.title = 'Batang Handa live website preview';
+        frame.src = website;
+        frame.loading = 'lazy';
+        frame.referrerPolicy = 'no-referrer';
+        frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
+        const DESKTOP_WIDTH = 1440;
+        const MOBILE_WIDTH = 390;
+        function syncModalPreview() {
+            const availableWidth = viewport.clientWidth;
+            const availableHeight = viewport.clientHeight;
+            if (availableWidth <= 0 || availableHeight <= 0) return;
+            const targetWidth = viewport.dataset.size === 'mobile' ? MOBILE_WIDTH : DESKTOP_WIDTH;
+            const scale = Math.min(1, availableWidth / targetWidth);
+            const renderWidth = scale < 1 ? targetWidth : availableWidth;
+            frame.style.width = `${renderWidth}px`;
+            frame.style.height = `${Math.ceil(availableHeight / scale)}px`;
+            frame.style.transform = scale < 1 ? `scale(${scale})` : '';
+        }
         ['desktop', 'mobile'].forEach((size) => {
             const button = document.createElement('button');
             button.type = 'button';
@@ -318,8 +352,10 @@
             button.textContent = size === 'desktop' ? 'Desktop' : 'Mobile';
             button.setAttribute('aria-pressed', String(size === 'desktop'));
             button.addEventListener('click', () => {
+                stage.dataset.size = size;
                 viewport.dataset.size = size;
                 options.querySelectorAll('.preview-size-button').forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+                requestAnimationFrame(syncModalPreview);
             });
             options.append(button);
         });
@@ -330,20 +366,20 @@
         link.rel = 'noopener noreferrer';
         link.textContent = 'Open full website';
         toolbar.append(options, link);
-        const frame = document.createElement('iframe');
-        frame.className = 'live-preview-frame';
-        frame.title = 'Batang Handa live website preview';
-        frame.src = website;
-        frame.loading = 'lazy';
-        frame.referrerPolicy = 'no-referrer';
-        frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
         viewport.append(frame);
+        stage.append(viewport);
         const note = document.createElement('p');
         note.className = 'preview-note';
         note.textContent = 'Live website preview. Open the full site if it does not load here.';
-        preview.append(toolbar, viewport, note);
+        preview.append(toolbar, stage, note);
         details.before(preview);
         dialog.classList.add('has-live-preview');
+        if ('ResizeObserver' in window) {
+            modalPreviewObserver = new window.ResizeObserver(() => syncModalPreview());
+            modalPreviewObserver.observe(viewport);
+        } else {
+            requestAnimationFrame(syncModalPreview);
+        }
     }
     document.querySelectorAll('[data-project]').forEach((trigger) => {
         trigger.addEventListener('click', () => {
@@ -404,6 +440,60 @@
                     row.append(term, link);
                     details.append(row);
                 }
+            }
+            if (typeof dialog.showModal === 'function') dialog.showModal();
+            else dialog.setAttribute('open', '');
+            dialog.scrollTop = 0;
+            document.body.classList.add('dialog-open');
+        });
+    });
+    document.querySelectorAll('[data-certificate]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            if (!dialog || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            const card = link.closest('.certificate-card');
+            const previewImg = card?.querySelector('.certificate-preview img');
+            if (!card || !previewImg) return;
+            event.preventDefault();
+            clearLivePreview();
+            dialogTrigger = link;
+            restoreDialogFocus = true;
+            dialog.classList.add('is-certificate-dialog');
+            if (dialogContact) dialogContact.hidden = true;
+            const fields = {
+                dialogEyebrow: card.querySelector('.eyebrow')?.textContent || 'Certificate',
+                dialogTitle: card.querySelector('h4')?.textContent || 'Certificate',
+                dialogDescription: card.querySelector('.certificate-description')?.textContent || ''
+            };
+            Object.entries(fields).forEach(([id, text]) => {
+                const field = document.getElementById(id);
+                if (field) field.textContent = text;
+            });
+            const details = document.getElementById('dialogDetails');
+            if (details) {
+                details.replaceChildren();
+                const figure = document.createElement('figure');
+                figure.className = 'certificate-lightbox';
+                const img = document.createElement('img');
+                img.src = link.href;
+                img.alt = previewImg.alt;
+                img.decoding = 'async';
+                figure.append(img);
+                const dateText = card.querySelector('.certificate-date')?.textContent;
+                const actions = document.createElement('div');
+                actions.className = 'certificate-lightbox-footer';
+                if (dateText) {
+                    const caption = document.createElement('span');
+                    caption.textContent = dateText;
+                    actions.append(caption);
+                }
+                const fullLink = document.createElement('a');
+                fullLink.className = 'text-link';
+                fullLink.href = link.href;
+                fullLink.target = '_blank';
+                fullLink.rel = 'noopener noreferrer';
+                fullLink.textContent = 'Open full image ↗';
+                actions.append(fullLink);
+                details.append(figure, actions);
             }
             if (typeof dialog.showModal === 'function') dialog.showModal();
             else dialog.setAttribute('open', '');
@@ -501,19 +591,41 @@
             contactForm.insertBefore(topics, formRow);
         }
     }
-    contactForm?.addEventListener('submit', (event) => {
+    contactForm?.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!contactForm.reportValidity()) return;
         const name = contactForm.elements.namedItem('name')?.value.trim() || '';
         const email = contactForm.elements.namedItem('email')?.value.trim() || '';
         const body = (contactForm.elements.namedItem('body') || contactForm.elements.namedItem('message'))?.value.trim() || '';
         if (!name || !body) {
-            if (formStatus) formStatus.textContent = 'Please enter your name and a message before opening a draft.';
+            if (formStatus) formStatus.textContent = 'Please enter your name and a message before sending.';
             const missingField = contactForm.elements.namedItem(!name ? 'name' : 'body') || contactForm.elements.namedItem('message');
             missingField?.focus();
             return;
         }
         const subject = `${selectedTopic || 'Portfolio message'} from ${name}`;
+        if (FORM_ENDPOINT) {
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+            if (formStatus) formStatus.textContent = 'Sending your message…';
+            try {
+                const response = await fetch(FORM_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({ name, email, topic: selectedTopic || 'Portfolio message', subject, message: body })
+                });
+                if (!response.ok) throw new Error('Request failed');
+                contactForm.reset();
+                selectedTopic = '';
+                contactForm.querySelectorAll('.topic-button').forEach((option) => option.setAttribute('aria-pressed', 'false'));
+                if (formStatus) formStatus.textContent = 'Message sent. Thanks for reaching out — I’ll get back to you soon.';
+            } catch (_) {
+                if (formStatus) formStatus.textContent = `Could not send right now. You can email me directly at ${EMAIL}.`;
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
+            return;
+        }
         const message = `Name: ${name}\nReply to: ${email}\n\n${body}`;
         if (formStatus) formStatus.textContent = 'Opening an email draft. Send it from your email app to deliver your message. If no app opens, use the email address above.';
         window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
