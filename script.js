@@ -251,22 +251,13 @@
 
     const projectInfo = {
         batang: {
-            eyebrow: 'Android / Team capstone',
+            eyebrow: 'Android / Team capstone project',
             description: 'A free Android app for children in Ligao City. Families and teachers can use the lessons together at home or in the classroom.',
             website: inlinePreview?.src,
             details: [
                 ['Five lessons', 'Children explore natural hazards, safety steps before and after a disaster, climate change, emergency kits, and basic first aid.'],
                 ['Development', 'I worked with two teammates on the Flutter app. We used Supabase for backend services and SQLite for local storage.'],
                 ['Availability', 'The project website offers the Android download, installation instructions, and a feedback form.']
-            ]
-        },
-        feedback: {
-            eyebrow: 'Web / Backend development',
-            description: 'The Batang Handa website lets visitors rate the Android app and share a comment or suggestion without creating an account.',
-            details: [
-                ['API', 'I built a Node.js endpoint on Vercel to validate ratings from one to five stars and return reviews in batches of up to six.'],
-                ['Review summary', 'PostgreSQL calculates the average rating and counts how many reviewers chose each star level.'],
-                ['Testing', 'I wrote 10 automated JavaScript tests for the feedback form, including checks for duplicate submissions and lost connections.']
             ]
         },
         attendance: {
