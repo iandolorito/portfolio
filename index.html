@@ -13,23 +13,23 @@
             }
         } catch (_) { /* Storage is optional. */ }
     </script>
-    <meta name="description" content="Ian Dolorito — web and mobile developer. Explore my projects, development toolkit, and the ideas I'm bringing to life.">
+    <meta name="description" content="Ian Dolorito — software developer. Explore my projects, development toolkit, and the ideas I'm bringing to life.">
     <link rel="canonical" href="https://iandolorito.github.io/Portfolio/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://iandolorito.github.io/Portfolio/">
-    <meta property="og:title" content="Ian Dolorito — Web &amp; Mobile Developer">
-    <meta property="og:description" content="Ian Dolorito — web and mobile developer. Explore my projects, development toolkit, and the ideas I'm bringing to life.">
+    <meta property="og:title" content="Ian Dolorito — Software Developer">
+    <meta property="og:description" content="Ian Dolorito — software developer. Explore my projects, development toolkit, and the ideas I'm bringing to life.">
     <meta property="og:image" content="https://iandolorito.github.io/Portfolio/assets/poginiian.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ian Dolorito — Web &amp; Mobile Developer">
-    <meta name="twitter:description" content="Ian Dolorito — web and mobile developer. Explore my projects, development toolkit, and the ideas I'm bringing to life.">
+    <meta name="twitter:title" content="Ian Dolorito — Software Developer">
+    <meta name="twitter:description" content="Ian Dolorito — software developer. Explore my projects, development toolkit, and the ideas I'm bringing to life.">
     <meta name="twitter:image" content="https://iandolorito.github.io/Portfolio/assets/poginiian.jpg">
-    <title>Ian Dolorito — Web &amp; Mobile Developer</title>
+    <title>Ian Dolorito — Software Developer</title>
     <link rel="icon" href="./assets/favicon.svg?v=eff517c08c" type="image/svg+xml">
     <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./style.css?v=20261229d">
-    <script src="./script.js?v=20261229e" defer></script>
+    <link rel="stylesheet" href="./style.css?v=20261230d">
+    <script src="./script.js?v=20261230f" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,6 +47,7 @@
     </svg>
 
     <header class="site-header">
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
         <div class="container header-inner">
             <a class="brand" href="#Home" aria-label="Ian Dolorito, home"><img class="brand-mark" src="./assets/ian-logo.webp" alt="" width="512" height="512"></a>
             <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -69,7 +70,7 @@
         <section class="hero" id="Home" aria-labelledby="heroTitle">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <p class="eyebrow"><span>Ian Dolorito</span> <span class="eyebrow-divider" aria-hidden="true">/</span> Developer</p>
+                    <p class="eyebrow"><span>Ian Dolorito</span> <span class="eyebrow-divider" aria-hidden="true">/</span> Software Developer</p>
                     <h1 id="heroTitle">Thoughtful code.<br><em>Useful things.</em></h1>
                     <p class="hero-intro">Hi, I'm Ian. I build for the web and mobile, turning everyday problems into clear, useful digital experiences.</p>
                     <p class="availability-status"><span class="status-dot" aria-hidden="true"></span> Open to internships, junior roles, and freelance projects</p>
@@ -83,16 +84,34 @@
                     </div>
                 </div>
                 <figure class="hero-visual">
-                    <div class="portrait-frame">
-                        <img src="./assets/poginiian.webp" alt="Ian Dolorito" width="922" height="1447" fetchpriority="high">
-                        <div class="portrait-credit">
-                            <div><strong>Ian Dolorito</strong><span>Web &amp; Mobile</span></div>
-                            <span class="portrait-tag"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg> Hello, world</span>
+                    <div class="portrait-deck" id="portraitDeck" role="region" aria-roledescription="interactive photo stack" aria-label="Photos of Ian Dolorito. Click or press Space to switch photo." tabindex="0">
+                        <div class="portrait-frame portrait-card is-front" data-caption="A curious mind, always a work in progress.">
+                            <img src="./assets/poginiian.webp" alt="Ian Dolorito portrait" width="922" height="1447" fetchpriority="high">
+                            <span class="portrait-glare" aria-hidden="true"></span>
+                            <div class="portrait-credit">
+                                <div><strong>Ian Dolorito</strong><span>Software Developer</span></div>
+                                <span class="portrait-tag"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg> Hello, world</span>
+                            </div>
                         </div>
+                        <div class="portrait-frame portrait-card is-back" data-caption="Presenting a web application live at IDSC.">
+                            <img src="./assets/ian-presenting.webp" alt="Ian Dolorito presenting a web application on screen while holding his laptop" width="1000" height="1333" loading="lazy" decoding="async">
+                            <span class="portrait-glare" aria-hidden="true"></span>
+                            <div class="portrait-credit">
+                                <div><strong>Ian Dolorito</strong><span>Live Demo</span></div>
+                                <span class="portrait-tag"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg> Presenting</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portrait-deck-controls">
+                        <button class="portrait-switch" id="portraitSwitch" type="button" aria-label="Show next photo">
+                            <span class="portrait-dots" aria-hidden="true"><i class="is-active"></i><i></i></span>
+                            <span class="portrait-switch-label">Next photo</span>
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                        </button>
                     </div>
                     <figcaption>
                         <span class="portrait-label">The person behind the code</span>
-                        <span class="photo-caption">A curious mind, always a work in progress.</span>
+                        <span class="photo-caption" id="photoCaption" aria-live="polite">A curious mind, always a work in progress.</span>
                     </figcaption>
                 </figure>
             </div>
@@ -189,7 +208,7 @@
                             <div class="mini-browser">
                                 <div class="mini-browser-bar"><img class="brand-mark" src="./assets/ian-logo.webp" alt="" width="512" height="512"><span>ian / portfolio</span></div>
                                 <div class="mini-browser-body">
-                                    <div><span class="mini-eyebrow">IAN DOLORITO / DEVELOPER</span><p>Thoughtful code.<br><em>Useful things.</em></p><span class="mini-button">Explore my work →</span></div>
+                                    <div><span class="mini-eyebrow">IAN DOLORITO / SOFTWARE DEVELOPER</span><p>Thoughtful code.<br><em>Useful things.</em></p><span class="mini-button">Explore my work →</span></div>
                                     <img class="mini-portrait" src="./assets/poginiian.webp" alt="" width="922" height="1447" loading="lazy">
                                 </div>
                             </div>
@@ -222,6 +241,7 @@
                             <span><img class="tool-logo" src="./assets/icons/css3.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> CSS</span>
                             <span><img class="tool-logo" src="./assets/icons/javascript.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> JavaScript</span>
                             <span><img class="tool-logo" src="./assets/icons/react.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> React</span>
+                            <span><img class="tool-logo" src="./assets/icons/bootstrap.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Bootstrap</span>
                             </div>
                         </div>
                     </details>
@@ -236,18 +256,18 @@
                             <span><img class="tool-logo" src="./assets/icons/supabase.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Supabase</span>
                             <span><img class="tool-logo" src="./assets/icons/mysql.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> MySQL</span>
                             <span><img class="tool-logo" src="./assets/icons/postgresql.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> PostgreSQL</span>
+                            <span><img class="tool-logo" src="./assets/icons/sqlite.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> SQLite</span>
                             </div>
                         </div>
                     </details>
                     <details class="skill-group">
-                        <summary><span class="skill-number">03</span><span>Mobile &amp; Other Tools</span><span class="skill-toggle" aria-hidden="true">+</span></summary>
+                        <summary><span class="skill-number">03</span><span>Mobile</span><span class="skill-toggle" aria-hidden="true">+</span></summary>
                         <div class="skill-body">
-                            <p>Exploring mobile experiences and strengthening the fundamentals.</p>
+                            <p>Building cross-platform mobile apps for Android and beyond.</p>
                             <div class="skill-tags">
                             <span><img class="tool-logo" src="./assets/icons/flutter.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Flutter</span>
                             <span><img class="tool-logo" src="./assets/icons/react.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> React Native</span>
-                            <span><img class="tool-logo" src="./assets/icons/python.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Python</span>
-                            <span><img class="tool-logo" src="./assets/icons/postman.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Postman</span>
+                            <span><img class="tool-logo" src="./assets/icons/expo.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Expo</span>
                             </div>
                         </div>
                     </details>
@@ -259,6 +279,23 @@
                             <span><img class="tool-logo" src="./assets/icons/figma.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Figma</span>
                             <span><img class="tool-logo" src="./assets/icons/photoshop.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Adobe Photoshop</span>
                             <span><img class="tool-logo" src="./assets/icons/canva.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Canva</span>
+                            <span><img class="tool-logo" src="./assets/icons/gemini.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Gemini</span>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="skill-group">
+                        <summary><span class="skill-number">05</span><span>Other Tools</span><span class="skill-toggle" aria-hidden="true">+</span></summary>
+                        <div class="skill-body">
+                            <p>Version control, deployment, API testing, scripting, and AI-assisted development.</p>
+                            <div class="skill-tags">
+                            <span><img class="tool-logo" src="./assets/icons/git.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Git</span>
+                            <span><img class="tool-logo" src="./assets/icons/github.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> GitHub</span>
+                            <span><img class="tool-logo" src="./assets/icons/docker.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Docker</span>
+                            <span><img class="tool-logo" src="./assets/icons/vercel.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Vercel</span>
+                            <span><img class="tool-logo" src="./assets/icons/postman.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Postman</span>
+                            <span><img class="tool-logo" src="./assets/icons/python.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Python</span>
+                            <span><img class="tool-logo" src="./assets/icons/codex.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Codex</span>
+                            <span><img class="tool-logo" src="./assets/icons/claude.svg" alt="" width="26" height="26" loading="lazy" decoding="async"> Claude</span>
                             </div>
                         </div>
                     </details>
@@ -435,9 +472,9 @@
                         <a href="https://www.facebook.com/ian.dolorito.18" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-                <form class="contact-form" id="contactForm" action="mailto:iandolorito16@gmail.com" method="get">
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/mjyrzvee" method="post">
                     <h3>A note for my inbox</h3>
-                    <p class="form-intro">This opens a draft in your email app.</p>
+                    <p class="form-intro">Send a message directly — I'll reply to your email.</p>
                     <div class="form-row">
                         <div class="form-field">
                             <label for="name">Your name</label>
@@ -452,7 +489,7 @@
                         <label for="message">What's on your mind?</label>
                         <textarea id="message" name="body" rows="4" placeholder="Tell me a little about it…" maxlength="5000" required></textarea>
                     </div>
-                    <button class="button button-primary" type="submit">Create email draft <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#icon-up-right"/></svg></button>
+                    <button class="button button-primary" type="submit">Send message <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#icon-arrow"/></svg></button>
                     <p class="form-status" id="formStatus" role="status">Or email me directly using the link beside this form.</p>
                 </form>
             </div>
@@ -464,7 +501,7 @@
             <div class="footer-main">
                 <div class="footer-profile">
                     <a class="brand" href="#Home" aria-label="Ian Dolorito, back to home"><img class="brand-mark" src="./assets/ian-logo.webp" alt="" width="512" height="512"></a>
-                    <p class="footer-role">Web &amp; Mobile Developer</p>
+                    <p class="footer-role">Software Developer</p>
                     <p class="footer-description">Building web and mobile experiences, with an interest in practical, community-focused projects.</p>
                     <div class="footer-focus">
                         <p class="footer-label">Featured project</p>
@@ -519,5 +556,10 @@
             <a class="button button-primary" href="#Contact" id="dialogContact">Talk about this project <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#icon-arrow"/></svg></a>
         </div>
     </dialog>
+    <aside class="visitor-counter" id="visitorCounter" aria-label="Total portfolio visitors">
+        <svg class="icon visitor-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="visitor-label">Total visitors</span>
+        <strong class="visitor-count" id="visitorCount" aria-live="polite">—</strong>
+    </aside>
 </body>
 </html>

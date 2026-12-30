@@ -4,7 +4,7 @@
     const EMAIL = 'iandolorito16@gmail.com';
     // Optional: paste a Formspree (https://formspree.io/f/...) or Web3Forms endpoint to send form messages in-page.
     // When left empty, the contact form falls back to opening a pre-filled mailto: draft.
-    const FORM_ENDPOINT = '';
+    const FORM_ENDPOINT = 'https://formspree.io/f/mjyrzvee';
     const root = document.documentElement;
     root.classList.add('js');
     const themeToggle = document.getElementById('themeToggle');
@@ -141,14 +141,23 @@
     const workCount = document.getElementById('workCount');
     const allCount = document.querySelector('[data-filter="all"] span');
     if (allCount) allCount.textContent = String(projects.length).padStart(2, '0');
+    let initializedFilters = false;
     function filterProjects(filter) {
         const category = filter.dataset.filter;
         let visibleCount = 0;
         projects.forEach((project) => {
             const visible = category === 'all' || project.dataset.category.split(/\s+/).includes(category);
             project.hidden = !visible;
-            if (visible) visibleCount++;
+            project.classList.remove('is-filtered-in');
+            if (visible) {
+                visibleCount++;
+                if (initializedFilters && !themeMotion.matches) {
+                    void project.offsetWidth;
+                    project.classList.add('is-filtered-in');
+                }
+            }
         });
+        initializedFilters = true;
         filters.forEach((button) => {
             button.setAttribute('aria-pressed', String(button === filter));
             button.classList.toggle('is-active', button === filter);
@@ -204,31 +213,103 @@
         CSS: 'Designed responsive layouts, dark and light theme tokens, and custom UI illustrations without external CSS frameworks.',
         JavaScript: 'Built interactive project filtering, a keyboard-navigable GitHub calendar, and 10 automated tests for the Batang Handa Feedback API.',
         React: 'Built the Club Budget Tracking System frontend with reusable components, Vite, and Lucide React icons.',
+        Bootstrap: 'Used to quickly assemble responsive grids, forms, and clean UI components for web projects.',
         PHP: 'Powered server-side request handling and attendance validation logic for the RFID Attendance Tracker.',
         Laravel: 'Structured routes, RFID scan matching, duplicate-entry checks, and filterable attendance reports in the RFID Attendance Tracker.',
         'Node.js': 'Built the Express.js backend for the Club Budget Tracking System and the ratings and reviews API for Batang Handa.',
         Supabase: 'Connected the Batang Handa Flutter app to managed backend services and cloud data storage.',
         MySQL: 'Stored collections, expenses, officers, and receipt records for the Club Budget Tracking System.',
         PostgreSQL: 'Stored Batang Handa app ratings and reviews and calculated average scores and per-star review counts.',
+        SQLite: 'Handled offline-first local storage on Android devices in the Batang Handa Flutter app.',
         Flutter: 'Main developer of the Batang Handa Android app, building five interactive disaster-preparedness lessons with local SQLite storage.',
         'React Native': 'Exploring cross-platform mobile development using React component patterns and native UI primitives.',
+        Expo: 'Streamlined React Native app setup, live device previews, and cross-platform builds.',
+        Git: 'Tracked code history, branches, and collaborative changes across web and mobile projects.',
+        GitHub: 'Hosted source code, managed repositories, and deployed this portfolio via GitHub Pages.',
+        Docker: 'Containerized local development environments and services for consistent setups.',
+        Vercel: 'Deployed and previewed frontend web projects with fast, automated builds.',
         Python: 'Used for scripting, automation exercises, and strengthening core programming fundamentals.',
         Postman: 'Tested REST endpoints, JWT authentication flows, and error handling for Node.js and Laravel APIs.',
+        Codex: 'Used for AI-assisted coding, refactoring, and speeding up implementation and debugging workflows.',
+        Claude: 'Used for architecture planning, code reviews, debugging, and writing cleaner documentation.',
         Figma: 'Planned page layouts, visual hierarchy, and interface prototypes before moving into code.',
         'Adobe Photoshop': 'Edited portraits, prepared project visuals, and refined raster assets for web and mobile interfaces.',
-        Canva: 'Created presentation decks, documentation visuals, and supporting graphics for academic and project showcases.'
+        Canva: 'Created presentation decks, documentation visuals, and supporting graphics for academic and project showcases.',
+        Gemini: 'Used to brainstorm design concepts, generate visual ideas, and refine copy and UI assets.'
     };
     document.querySelectorAll('.skill-group').forEach((group, index) => {
+        const summary = group.querySelector('summary');
+        const body = group.querySelector('.skill-body');
         const tags = group.querySelector('.skill-tags');
         const description = group.querySelector('.skill-body > p');
-        if (!tags || !description) return;
+        if (!summary || !body || !tags || !description) return;
         description.id ||= `skill-description-${index + 1}`;
         description.setAttribute('role', 'status');
         description.setAttribute('aria-live', 'polite');
         description.setAttribute('aria-atomic', 'true');
-        const groupName = group.querySelector('summary span:not(.skill-number):not(.skill-toggle)')?.textContent.trim() || 'Development';
+        const groupName = summary.querySelector('span:not(.skill-number):not(.skill-toggle)')?.textContent.trim() || 'Development';
         tags.setAttribute('role', 'group');
         tags.setAttribute('aria-label', `${groupName} tools`);
+        let anim = null;
+        let hoverTimer = null;
+        let pinned = group.hasAttribute('open');
+        let suppressedHover = false;
+        function animateGroup(shouldOpen) {
+            if (anim) {
+                anim.cancel();
+                anim = null;
+            }
+            if (themeMotion.matches || typeof body.animate !== 'function') {
+                group.open = shouldOpen;
+                return;
+            }
+            if (shouldOpen) {
+                if (group.open) return;
+                group.open = true;
+                const endHeight = body.scrollHeight;
+                anim = body.animate([
+                    { height: '0px', opacity: 0, transform: 'translateY(-6px)', paddingBottom: '0px' },
+                    { height: `${endHeight}px`, opacity: 1, transform: 'translateY(0)', paddingBottom: getComputedStyle(body).paddingBottom }
+                ], { duration: 280, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+                anim.onfinish = () => { anim = null; };
+            } else {
+                if (!group.open) return;
+                const startHeight = body.offsetHeight;
+                const startPad = getComputedStyle(body).paddingBottom;
+                anim = body.animate([
+                    { height: `${startHeight}px`, opacity: 1, transform: 'translateY(0)', paddingBottom: startPad },
+                    { height: '0px', opacity: 0, transform: 'translateY(-4px)', paddingBottom: '0px' }
+                ], { duration: 220, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+                anim.onfinish = () => {
+                    group.open = false;
+                    anim = null;
+                };
+            }
+        }
+        summary.addEventListener('click', (event) => {
+            event.preventDefault();
+            window.clearTimeout(hoverTimer);
+            if (group.open) {
+                pinned = false;
+                suppressedHover = true;
+                animateGroup(false);
+            } else {
+                pinned = true;
+                suppressedHover = false;
+                animateGroup(true);
+            }
+        });
+        group.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse' || suppressedHover || group.open) return;
+            window.clearTimeout(hoverTimer);
+            hoverTimer = window.setTimeout(() => animateGroup(true), 70);
+        });
+        group.addEventListener('pointerleave', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            window.clearTimeout(hoverTimer);
+            suppressedHover = false;
+            if (!pinned && group.open) animateGroup(false);
+        });
         [...tags.children].forEach((chip) => {
             if (chip.tagName !== 'SPAN') return;
             const name = [...chip.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.textContent).join('').trim();
@@ -243,6 +324,7 @@
             button.querySelector('b')?.setAttribute('aria-hidden', 'true');
             chip.replaceWith(button);
             button.addEventListener('click', () => {
+                pinned = true;
                 tags.querySelectorAll('.skill-chip').forEach((tool) => tool.setAttribute('aria-pressed', String(tool === button)));
                 description.textContent = toolDescriptions[name];
             });
@@ -789,16 +871,177 @@
             githubObserver.observe(section);
         } else loadGithub();
     }
-    // Only animate on entry. Content stays visible if observers or motion are disabled.
+    // Interactive portrait card deck (click, swipe, keyboard, and 3D tilt).
+    const portraitDeck = document.getElementById('portraitDeck');
+    const portraitSwitch = document.getElementById('portraitSwitch');
+    const photoCaption = document.getElementById('photoCaption');
+    if (portraitDeck) {
+        const cards = [...portraitDeck.querySelectorAll('.portrait-card')];
+        const dots = [...document.querySelectorAll('.portrait-dots i')];
+        let activeCardIndex = 0;
+        let swapLocked = false;
+        function resetCardTilt(card) {
+            card.classList.remove('is-tilting');
+            card.style.removeProperty('--rx');
+            card.style.removeProperty('--ry');
+            card.style.removeProperty('--gx');
+            card.style.removeProperty('--gy');
+        }
+        function cyclePortrait() {
+            if (cards.length < 2 || swapLocked) return;
+            swapLocked = true;
+            const current = cards[activeCardIndex];
+            activeCardIndex = (activeCardIndex + 1) % cards.length;
+            const next = cards[activeCardIndex];
+            resetCardTilt(current);
+            current.classList.remove('is-front');
+            current.classList.add('is-back');
+            if (!themeMotion.matches) current.classList.add('is-swapping');
+            next.classList.remove('is-back', 'is-swapping');
+            next.classList.add('is-front');
+            dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeCardIndex));
+            if (photoCaption && next.dataset.caption) photoCaption.textContent = next.dataset.caption;
+            window.setTimeout(() => {
+                current.classList.remove('is-swapping');
+                swapLocked = false;
+            }, themeMotion.matches ? 40 : 460);
+        }
+        portraitDeck.addEventListener('click', cyclePortrait);
+        portraitSwitch?.addEventListener('click', cyclePortrait);
+        portraitDeck.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                event.preventDefault();
+                cyclePortrait();
+            }
+        });
+        let touchStartX = null;
+        portraitDeck.addEventListener('touchstart', (event) => {
+            touchStartX = event.touches[0]?.clientX ?? null;
+        }, { passive: true });
+        portraitDeck.addEventListener('touchend', (event) => {
+            if (touchStartX === null) return;
+            const deltaX = (event.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+            touchStartX = null;
+            if (Math.abs(deltaX) > 36) cyclePortrait();
+        }, { passive: true });
+        portraitDeck.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse' || themeMotion.matches || swapLocked) return;
+            const front = cards[activeCardIndex];
+            const rect = portraitDeck.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width;
+            const py = (event.clientY - rect.top) / rect.height;
+            front.classList.add('is-tilting');
+            front.style.setProperty('--rx', `${((0.5 - py) * 10).toFixed(2)}deg`);
+            front.style.setProperty('--ry', `${((px - 0.5) * 10).toFixed(2)}deg`);
+            front.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+            front.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+        });
+        portraitDeck.addEventListener('pointerleave', () => resetCardTilt(cards[activeCardIndex]));
+    }
+
+    // Interactive cursor-tracking spotlight on cards.
+    document.querySelectorAll('.project, .certificate-card, .journey, .education-current').forEach((card) => {
+        card.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+        });
+    });
+
+    // Reading progress bar along the sticky header.
+    const scrollProgress = document.getElementById('scrollProgress');
+    if (scrollProgress) {
+        let progressQueued = false;
+        function updateScrollProgress() {
+            progressQueued = false;
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+            scrollProgress.style.setProperty('--scroll-progress', ratio.toFixed(4));
+        }
+        window.addEventListener('scroll', () => {
+            if (!progressQueued) {
+                progressQueued = true;
+                requestAnimationFrame(updateScrollProgress);
+            }
+        }, { passive: true });
+        updateScrollProgress();
+    }
+
+    // Floating bottom-right visitor counter (persisted via CounterAPI with local fallback).
+    const visitorCountEl = document.getElementById('visitorCount');
+    if (visitorCountEl) {
+        function animateVisitorCount(target) {
+            const safeTarget = Math.max(1, Math.floor(Number(target) || 1));
+            if (themeMotion.matches) {
+                visitorCountEl.textContent = safeTarget.toLocaleString();
+                return;
+            }
+            const duration = 650;
+            const start = performance.now();
+            const from = Math.max(0, safeTarget - Math.min(safeTarget, 24));
+            function step(now) {
+                const t = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                const current = Math.round(from + (safeTarget - from) * eased);
+                visitorCountEl.textContent = current.toLocaleString();
+                if (t < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+        async function loadVisitorCount() {
+            const countedKey = 'ian-portfolio-unique-counted';
+            const localKey = 'ian-portfolio-local-visits';
+            let alreadyCounted = false;
+            try { alreadyCounted = localStorage.getItem(countedKey) === '1'; } catch (_) {}
+            const endpoint = alreadyCounted
+                ? 'https://api.counterapi.dev/v1/iandolorito-portfolio/visits'
+                : 'https://api.counterapi.dev/v1/iandolorito-portfolio/visits/up';
+            const controller = new AbortController();
+            const timeout = window.setTimeout(() => controller.abort(), 6000);
+            try {
+                const response = await fetch(endpoint, { signal: controller.signal });
+                if (!response.ok) throw new Error('Counter API error');
+                const data = await response.json();
+                const count = Number(data?.count);
+                if (!Number.isFinite(count) || count < 0) throw new Error('Invalid count');
+                try {
+                    localStorage.setItem(countedKey, '1');
+                    localStorage.setItem(localKey, String(count));
+                } catch (_) {}
+                animateVisitorCount(count);
+            } catch (_) {
+                let fallbackCount = 1;
+                try {
+                    const stored = Number(localStorage.getItem(localKey)) || 0;
+                    fallbackCount = alreadyCounted ? Math.max(1, stored) : stored + 1;
+                    localStorage.setItem(countedKey, '1');
+                    localStorage.setItem(localKey, String(fallbackCount));
+                } catch (_) {}
+                animateVisitorCount(fallbackCount);
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+        loadVisitorCount();
+    }
+
+    // Staggered scroll-reveal animations. Content stays visible if observers or motion are disabled.
     if ('IntersectionObserver' in window && !themeMotion.matches) {
+        const revealTargets = [...document.querySelectorAll('.section-heading, .project, .toolkit-intro, .skill-group, .about-copy, .journey, .education-layout, .certificate-card, .github-panel, .contact-layout')];
+        revealTargets.forEach((element) => {
+            element.classList.add('reveal-target');
+            const siblings = element.parentElement ? [...element.parentElement.children].filter((child) => child.matches('.project, .certificate-card, .skill-group')) : [];
+            const siblingIndex = siblings.indexOf(element);
+            if (siblingIndex > 0) element.style.setProperty('--stagger', `${Math.min(siblingIndex * 75, 240)}ms`);
+        });
         const reveal = new IntersectionObserver((entries, observer) => {
             for (const { target, isIntersecting } of entries) {
                 if (!isIntersecting) continue;
                 observer.unobserve(target);
                 target.classList.add('reveal');
             }
-        });
-        document.querySelectorAll('.section-heading, .project, .toolkit-intro, .about-copy, .education-layout, .certificate-card, .github-panel, .contact-layout')
-            .forEach((element) => reveal.observe(element));
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        revealTargets.forEach((element) => reveal.observe(element));
     }
 })();
